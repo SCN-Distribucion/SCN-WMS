@@ -98,3 +98,6 @@
 
 /* V7.8.7 QR con resumen de trazabilidad */
 .scan-trace-v787{display:grid;gap:8px;margin-top:12px;padding:14px;border-radius:14px;background:#fff}.scan-trace-v787 h3{margin:0}.scan-trace-v787>div{display:grid;gap:2px;padding:9px 0;border-bottom:1px solid #dbe8ed}.scan-trace-v787>div small{color:#476579}.scan-trace-v787 button{margin-top:4px}.freezer-trace-v787{align-items:start}
+
+/* V7.9 interfaz limpia */
+.login-version-v790{margin-top:18px;padding-top:12px;border-top:1px solid #dceaf0;color:#708995;font-size:11px;line-height:1.45;text-align:center}.login-version-v790 b{color:#476579}.home781-header>button[data-act781="scan"]{display:none!important}

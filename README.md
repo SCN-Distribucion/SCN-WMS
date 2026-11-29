@@ -1,3 +1,11 @@
+###### SCN-WMS V7.9
+- Un único lector QR universal en cabecera; se eliminan accesos repetidos y el foco automático del teclado.
+- Versión visible únicamente al pie del login.
+- Nuevo ciclo operativo: RECIBIDO NUEVO > EN REVISIÓN > EN REPARACIÓN / DISPONIBLE / BACKUP / NO REPARABLE > RESERVADO PARA VIAJE > EN TRANSPORTE > ENTREGADO.
+- LOGISTICA utiliza solo DISPONIBLE en asignación normal. BACKUP queda separado.
+- Estado y ubicación física continúan separados; conserva historial, CAMBIO, firma, fotos, QR, impresión A4/A3, RLS y Capacitor.
+- Incluye SQL V790 para la futura/sincronizada persistencia del estado operativo en Supabase.
+
 ##### SCN-WMS V7.8.7
 - Corrige acceso Mis viajes de TRANSPORTE mediante navegación directa al módulo real.
 - Esconde por completo el formulario de asignación para TRANSPORTE.
