@@ -1,3 +1,11 @@
+#### SCN-WMS V7.10
+- Incorpora Base de Clientes con 1.740 PDV del archivo Lista de Clientes.xlsx.
+- Datos: CUIT, Grupo, Canal, PDV, Razón Social, Domicilio, Vendedor, Localidad, Email y Acuerdo Comercial/Pie de Página.
+- Buscador, paginación, importación Excel y sincronización opcional con Supabase.
+- Reclamos congelan un client_snapshot con vendedor y acuerdo comercial al momento de creación.
+- Viajes completados ofrecen Ficha de Entrega y salida imprimible/PDF con receptor, DNI, fotos, firma, GPS, transporte y snapshot comercial.
+- Conserva todos los módulos y circuitos de V7.9.
+
 ###### SCN-WMS V7.9
 - Un único lector QR universal en cabecera; se eliminan accesos repetidos y el foco automático del teclado.
 - Versión visible únicamente al pie del login.

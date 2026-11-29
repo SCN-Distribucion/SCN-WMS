@@ -36,7 +36,7 @@ async function persistClaim(status){
    if(uploadError)throw new Error('No se pudo subir '+file.name+': '+uploadError.message);
    evidence.push({name:file.name,path,type:file.type,size:file.size});
   }
-  const payload={id:claimId,chapa:String(fd.get('chapa')).trim(),pdv:String(fd.get('pdv')||'').trim(),incident_date:fd.get('incidentDate'),reason:String(fd.get('reason')).trim(),evidence,items:items.map(x=>({...x,qty:Number(x.qty)})),total:items.reduce((sum,p)=>sum+Number(p.qty)*Number(p.unitPriceVat),0),status,created_by:session.user.id,created_by_name:u.name||session.user.email||'Usuario'};
+  const pdv=String(fd.get('pdv')||'').trim(),client=window.SCN_CLIENTS?.byPdv(pdv),payload={id:claimId,chapa:String(fd.get('chapa')).trim(),pdv,incident_date:fd.get('incidentDate'),reason:String(fd.get('reason')).trim(),evidence,items:items.map(x=>({...x,qty:Number(x.qty)})),total:items.reduce((sum,p)=>sum+Number(p.qty)*Number(p.unitPriceVat),0),status,created_by:session.user.id,created_by_name:u.name||session.user.email||'Usuario',client_snapshot:client?{pdv:client.pdv,business_name:client.razon,address:client.direccion,cuit:client.cuit,seller:client.vendedor,business_group:client.grupo,distribution_channel:client.canal,commercial_agreement:Number(client.acuerdo||0)}:null};
   const request=window.scnSupabase.from('technical_claims').insert(payload).select('id,status').single();
   const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('Supabase no respondió en 15 segundos. Revisá la conexión y las políticas RLS.')),15000));
   const {data,error}=await Promise.race([request,timeout]);

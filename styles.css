@@ -101,3 +101,6 @@
 
 /* V7.9 interfaz limpia */
 .login-version-v790{margin-top:18px;padding-top:12px;border-top:1px solid #dceaf0;color:#708995;font-size:11px;line-height:1.45;text-align:center}.login-version-v790 b{color:#476579}.home781-header>button[data-act781="scan"]{display:none!important}
+
+/* V7.10 Base de Clientes y constancias */
+.pages-v710{display:flex;justify-content:center;align-items:center;gap:10px;padding:14px}.claim-client-v710{display:grid;gap:3px;margin:8px 0;padding:9px;border-radius:9px;background:#eef8fc}.claim-client-v710 small{color:#476579}#clientBaseV710 .table{max-height:65vh}.certificate-btn-v710{background:#087e55!important}
