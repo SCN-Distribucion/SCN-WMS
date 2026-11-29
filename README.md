@@ -1,3 +1,9 @@
+#### SCN-WMS V7.10.1
+- Corrige Reclamos para aplicar Pie de Página sobre el subtotal NETO sin IVA.
+- Criterio de SCN: truncado a 2 decimales en cada etapa: bruto / 1,21; descuento; neto; IVA; total.
+- Guarda el desglose completo y lo muestra a creador, Supervisor y ADMIN.
+- Sin cambios visuales ajenos al reclamo ni alteraciones en viajes, QR, base, trazabilidad, firma o constancia.
+
 #### SCN-WMS V7.10
 - Incorpora Base de Clientes con 1.740 PDV del archivo Lista de Clientes.xlsx.
 - Datos: CUIT, Grupo, Canal, PDV, Razón Social, Domicilio, Vendedor, Localidad, Email y Acuerdo Comercial/Pie de Página.

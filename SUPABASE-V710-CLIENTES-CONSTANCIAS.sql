@@ -11,3 +11,11 @@ create policy client_master_write_admin on public.client_master for all to authe
 
 alter table public.technical_claims add column if not exists client_snapshot jsonb;
 -- La constancia usa transport_trips.confirmation, que ya conserva receptor, DNI, fotos, firma, GPS y ahora clientSnapshot.
+
+-- V7.10.1 - desglose fiscal del reclamo (sin borrar datos)
+alter table public.technical_claims add column if not exists gross_total numeric(14,2);
+alter table public.technical_claims add column if not exists net_subtotal numeric(14,2);
+alter table public.technical_claims add column if not exists commercial_agreement numeric(8,5);
+alter table public.technical_claims add column if not exists commercial_discount numeric(14,2);
+alter table public.technical_claims add column if not exists net_after_discount numeric(14,2);
+alter table public.technical_claims add column if not exists vat_amount numeric(14,2);

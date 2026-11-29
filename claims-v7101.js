@@ -1,0 +1,1 @@
+(()=>{'use strict';let refresh=null;const bind=()=>{const f=document.querySelector('#claimForm');if(!f?.pdv||f.pdv.dataset.commercialBound)return;refresh=window.scnRefreshClaimCommercial;f.pdv.dataset.commercialBound='1';['input','change','blur'].forEach(k=>f.pdv.addEventListener(k,()=>refresh?.()))};setInterval(bind,400)})();

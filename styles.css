@@ -104,3 +104,6 @@
 
 /* V7.10 Base de Clientes y constancias */
 .pages-v710{display:flex;justify-content:center;align-items:center;gap:10px;padding:14px}.claim-client-v710{display:grid;gap:3px;margin:8px 0;padding:9px;border-radius:9px;background:#eef8fc}.claim-client-v710 small{color:#476579}#clientBaseV710 .table{max-height:65vh}.certificate-btn-v710{background:#087e55!important}
+
+/* V7.10.1 desglose funcional del reclamo */
+.claim-client-info-v7101{grid-column:1/-1;background:#eef8fc;border:1px solid #c8e3ee;border-radius:9px;padding:8px 10px;display:grid;gap:3px}.claim-client-info-v7101 small{color:#476579}.claim-commercial-calc-v7101{margin:10px 0 4px;border-top:1px solid #c9dce5;padding-top:8px}.claim-commercial-calc-v7101>div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.claim-commercial-calc-v7101 .discount{color:#b42318}.claim-commercial-calc-v7101 .final{border-top:1px solid #9fbfce;margin-top:3px;padding-top:7px;font-size:1.08em}
