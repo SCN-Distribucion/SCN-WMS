@@ -1,3 +1,11 @@
+#### SCN-WMS V7.12
+- Cola normalizada para TRIP_ASSIGNED y TRIP_COMPLETED.
+- Centro de notificaciones interno con campana y contador por usuario.
+- Viaje asignado notifica al fletero y prepara email de Power Automate.
+- Viaje completado notifica a LOGISTICA/SUPERVISOR y prepara email con Constancia PDF.
+- Incluye SQL V712 y guía POWER-AUTOMATE-V712.md.
+- Conserva V7.10.1: Base de Clientes, Pie de Página, reclamos, viajes, QR, firma y constancia.
+
 #### SCN-WMS V7.10.1
 - Corrige Reclamos para aplicar Pie de Página sobre el subtotal NETO sin IVA.
 - Criterio de SCN: truncado a 2 decimales en cada etapa: bruto / 1,21; descuento; neto; IVA; total.

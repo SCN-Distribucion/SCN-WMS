@@ -107,3 +107,6 @@
 
 /* V7.10.1 desglose funcional del reclamo */
 .claim-client-info-v7101{grid-column:1/-1;background:#eef8fc;border:1px solid #c8e3ee;border-radius:9px;padding:8px 10px;display:grid;gap:3px}.claim-client-info-v7101 small{color:#476579}.claim-commercial-calc-v7101{margin:10px 0 4px;border-top:1px solid #c9dce5;padding-top:8px}.claim-commercial-calc-v7101>div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.claim-commercial-calc-v7101 .discount{color:#b42318}.claim-commercial-calc-v7101 .final{border-top:1px solid #9fbfce;margin-top:3px;padding-top:7px;font-size:1.08em}
+
+/* V7.12 centro de notificaciones */
+.notify-btn-v712{position:relative}.notify-btn-v712 span{position:absolute;right:-4px;top:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#e51c2a;color:#fff;font-size:10px;line-height:18px;text-align:center}.notify-dialog-v712{width:min(520px,calc(100vw - 20px))}.notify-item-v712{display:grid!important;gap:4px;width:100%!important;margin:0 0 8px!important;padding:12px!important;text-align:left!important;background:#f1f8fb!important;color:#07385b!important;border:1px solid #cfe1e9!important}.notify-item-v712.unread{border-left:5px solid #e51c2a!important;background:#fff!important}.notify-item-v712 small{color:#607985}.notify-item-v712 span{color:#0784b7;font-size:11px;font-weight:900}
