@@ -1,3 +1,7 @@
+#### Corrección SQL V7.12
+- El instalador de notificaciones ahora normaliza también las columnas base de notification_queue (recipient, subject, payload, status, attempts, created_at, sent_at y error) antes de crear la vista de Power Automate.
+- No cambia la lógica de la aplicación ni requiere una versión web nueva.
+
 #### SCN-WMS V7.12
 - Cola normalizada para TRIP_ASSIGNED y TRIP_COMPLETED.
 - Centro de notificaciones interno con campana y contador por usuario.

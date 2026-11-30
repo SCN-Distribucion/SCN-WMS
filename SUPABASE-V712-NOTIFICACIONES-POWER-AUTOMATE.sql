@@ -1,6 +1,16 @@
 -- SCN-WMS V7.12 - NOTIFICACIONES + EVENTOS POWER AUTOMATE
 -- Ejecutar una vez en Supabase SQL Editor. No elimina viajes, clientes ni reclamos.
 
+-- Compatibilidad: algunos entornos ya tenían notification_queue creada por una versión anterior con menos columnas.
+-- Se normalizan primero TODAS las columnas base usadas por V7.12.
+alter table public.notification_queue add column if not exists recipient text;
+alter table public.notification_queue add column if not exists subject text;
+alter table public.notification_queue add column if not exists payload jsonb not null default '{}'::jsonb;
+alter table public.notification_queue add column if not exists status text not null default 'PENDIENTE';
+alter table public.notification_queue add column if not exists attempts int not null default 0;
+alter table public.notification_queue add column if not exists created_at timestamptz not null default now();
+alter table public.notification_queue add column if not exists sent_at timestamptz;
+alter table public.notification_queue add column if not exists error text;
 alter table public.notification_queue add column if not exists recipient_user_id uuid references public.profiles(id);
 alter table public.notification_queue add column if not exists recipient_role text;
 alter table public.notification_queue add column if not exists channel text not null default 'EMAIL';
