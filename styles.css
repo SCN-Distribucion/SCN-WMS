@@ -111,5 +111,36 @@
 /* V7.12 centro de notificaciones */
 .notify-btn-v712{position:relative}.notify-btn-v712 span{position:absolute;right:-4px;top:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#e51c2a;color:#fff;font-size:10px;line-height:18px;text-align:center}.notify-dialog-v712{width:min(520px,calc(100vw - 20px))}.notify-item-v712{display:grid!important;gap:4px;width:100%!important;margin:0 0 8px!important;padding:12px!important;text-align:left!important;background:#f1f8fb!important;color:#07385b!important;border:1px solid #cfe1e9!important}.notify-item-v712.unread{border-left:5px solid #e51c2a!important;background:#fff!important}.notify-item-v712 small{color:#607985}.notify-item-v712 span{color:#0784b7;font-size:11px;font-weight:900}
 
-/* V7.13: filtro de estados y notificaciones del dia */
+/* V7.13: notificaciones del dia */
 .freezer-status-label-v713{display:grid;gap:4px;margin:0;min-width:190px;font-size:12px;font-weight:800}.freezer-status-label-v713 select{min-width:180px}.notify-tabs-v713{display:flex;gap:8px;margin:12px 0}.notify-tabs-v713 button{flex:1;background:#e5f1f7;color:#07385b}.notify-tabs-v713 button.on{background:#0784b7;color:#fff}.notify-summary-v713{color:#476579;font-weight:700;font-size:12px}.notify-item-v712.unread{border-left:5px solid #e51c2a!important;background:#fff!important;box-shadow:0 3px 12px #07385b18}.notify-item-v712.read-v713{border-left:5px solid #a4b6c0!important;background:#edf2f5!important;color:#526b79!important;opacity:.85}.notify-status-v713{font-size:11px;font-weight:900;color:#b42318!important}.read-v713 .notify-status-v713{color:#607985!important}@media(max-width:780px){.freezer-status-label-v713{width:100%}.notify-tabs-v713{flex-wrap:wrap}}
+
+
+/* SCN-WMS V7.14 login only */
+#login.login{position:fixed;inset:0;min-height:100dvh;overflow:auto;display:flex;align-items:center;justify-content:center;padding:30px 18px 72px;isolation:isolate;background:#0b2239}
+#login.login[hidden]{display:none!important}
+#login.login::before{content:"";position:fixed;inset:-6%;z-index:-2;background-color:#0b2239;background-image:radial-gradient(circle at 20% 25%,#2673a84a,transparent 32%),radial-gradient(circle at 80% 70%,#12568a70,transparent 36%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='180' viewBox='0 0 220 180'%3E%3Cg fill='none' stroke='%235e9bc2' stroke-opacity='.18' stroke-width='1'%3E%3Cpath d='M20 40 100 80 180 25M100 80 190 155 35 145 20 40'/%3E%3C/g%3E%3Cg fill='%2384b9d9' fill-opacity='.28'%3E%3Ccircle cx='20' cy='40' r='3'/%3E%3Ccircle cx='100' cy='80' r='3'/%3E%3Ccircle cx='180' cy='25' r='3'/%3E%3Ccircle cx='190' cy='155' r='3'/%3E%3Ccircle cx='35' cy='145' r='3'/%3E%3C/g%3E%3C/svg%3E");animation:kenBurns 25s ease-in-out infinite alternate}
+#login.login::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(2,14,28,.4)}
+#login #loginForm{position:relative;width:100%;max-width:400px;box-sizing:border-box;padding:40px;border-radius:16px;background:#fff;box-shadow:0 22px 70px #0007;animation:fadeInUp .6s ease-out both;display:flex;flex-direction:column;gap:15px;text-align:center}
+#login #loginForm>img{width:155px;max-height:110px;object-fit:contain;align-self:center;animation:fadeInUp .6s .08s both}
+#login #loginForm h1{margin:0;color:#0b2239;font-size:27px;animation:fadeInUp .6s .12s both}
+#login .login-subtitle-v714{margin:-7px 0 8px;color:#62788b;font-size:13px;animation:fadeInUp .6s .15s both}
+#login #loginForm>label{display:block;text-align:left;font-size:13px;font-weight:700;color:#173b55;animation:fadeInUp .6s .2s both}
+#login #loginForm>label:nth-of-type(2){animation-delay:.3s}
+#login .login-input-v714{display:flex;align-items:center;position:relative;margin-top:7px}
+#login .login-input-v714>svg{position:absolute;left:14px;width:20px;height:20px;stroke:#7795a9;stroke-width:1.8;fill:none;pointer-events:none}
+#login .login-input-v714 input{box-sizing:border-box;width:100%;min-height:47px;padding:11px 46px 11px 44px;border:1px solid #c9d8e3;border-radius:11px;background:#f8fbfd;color:#0b2239;outline:0;transition:border-color .2s,box-shadow .2s}
+#login .login-input-v714 input:focus{border-color:#0077cc;box-shadow:0 0 0 3px #0077cc24}
+#login .login-eye-v714{position:absolute;right:7px;top:50%;transform:translateY(-50%);background:transparent;border:0;padding:7px;cursor:pointer;color:#426781}
+#login .login-eye-v714 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+#login #loginForm>button:not(.link-button){position:relative;width:100%;border-radius:999px;background:linear-gradient(120deg,#0077cc,#005fa3);color:#fff;min-height:47px;transition:transform .2s,box-shadow .2s;animation:fadeInUp .6s .4s both}
+#login #loginForm>button:not(.link-button):hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 22px #0077cc55}
+#login #loginForm>button.login-loading-v714{cursor:wait;padding-right:44px}
+#login #loginForm>button.login-loading-v714::after{content:"";position:absolute;right:18px;top:calc(50% - 9px);width:18px;height:18px;border:2px solid #ffffff77;border-top-color:#fff;border-radius:50%;animation:loginSpinV714 .8s linear infinite}
+#login .login-footer-v714{position:fixed;bottom:17px;left:0;right:0;text-align:center;color:#fff;opacity:.7;font-size:12px;pointer-events:none}
+#login #forgotPassword{margin:0;animation:fadeInUp .6s .5s both}
+@keyframes kenBurns{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@keyframes loginSpinV714{to{transform:rotate(360deg)}}
+.home-freezers-v714{margin-top:18px;text-align:left}.home-freezer-list-v714{display:grid;gap:10px;max-height:430px;overflow:auto}.home-freezer-list-v714 article{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f3f9fc;padding:13px;border-radius:12px;border:1px solid #d7e8f0}.home-freezer-list-v714 article div{display:grid;gap:4px;min-width:0}.home-freezer-list-v714 small{color:#496879;overflow-wrap:anywhere}.home-freezer-list-v714 button{flex-shrink:0}
+@media(max-width:480px){#login #loginForm{padding:28px 22px}.home-freezer-list-v714 article{flex-wrap:wrap}.home-freezer-list-v714 button{width:100%}}
+@media(prefers-reduced-motion:reduce){#login.login::before,#login #loginForm,#login #loginForm>*{animation:none!important}}
