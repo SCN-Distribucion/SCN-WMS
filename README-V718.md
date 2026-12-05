@@ -12,3 +12,5 @@ Iniciar sesión; abrir Servicio Técnico > Checklist de reparaciones; selecciona
 
 ## PWA
 El navegador puede exigir ícono 512x512 para instalación según plataforma. Se incluye el 192x192 existente; el soporte de instalación depende del navegador.
+
+V7.18.1: submenu de Servicio Tecnico corregido; sin cambios SQL ni de stock.
