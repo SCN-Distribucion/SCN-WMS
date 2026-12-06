@@ -251,5 +251,6 @@
 /* V7.18 - mobile friendly checklist */
 #v717Repair .v718Task{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 12px;margin:5px 0;border:1px solid #dbe4ee;border-radius:10px;background:#fff;cursor:pointer}#v717Repair .v718Task input[type=checkbox]{width:22px;height:22px;flex-shrink:0;accent-color:#414394}#v717Repair .v718Task:has(input:checked){background:#e8f5ef;border-color:#59a782}#v717Repair .v718Task input[type=hidden]{display:none}#v717Repair{max-width:900px;margin:16px auto;padding:16px;border-radius:14px}#v717Repair button[type=submit]{min-height:48px}#v717Repair input:not([type=checkbox]),#v717Repair textarea{min-height:44px;max-width:100%}@media(max-width:780px){#v717Repair{padding:12px;margin:8px 0}#v717Repair .v718Task{font-size:14px}}
 
-/* V7.18.1: hidden technician views must remain hidden */
-#tecnico [hidden],#v717Repair [hidden],#subnav772-tecnico[hidden]{display:none!important}
+/* V7.18.1: hide inactive technical views and bound claim lists */
+#tecnico [hidden],#v717Repair [hidden]{display:none!important}
+#tecnico #claimList:not([hidden]){max-height:65vh;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}

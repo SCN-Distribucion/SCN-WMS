@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const menus={
  deposito:[['entrada','Entrada / salida','📥'],['alta','Alta freezer nuevo','➕'],['ubicaciones','Ubicaciones','📍']],
  transporte:[['asignar','Asignar viaje','🚚'],['viajes','Historial de viajes','📋']],
- tecnico:[['gestion','Servicio técnico','🛠'],['checklist','Checklist de reparaciones','✅'],['historial','Historial de reparaciones','📋'],['reclamos','Historial de reclamos','🧾']],
+ tecnico:[['gestion','Servicio técnico','🛠'],['checklist','Checklist de reparaciones','✅'],['reclamos','Historial de reclamos','🧾']],
  base:[['maestro','Base de freezers','🗄'],['clientes','Base de clientes','👥'],['qr','Etiquetas QR','🏷']],
  usuarios:[['nuevo','Agregar usuario nuevo','➕'],['lista','Usuarios','👥']]
 };
@@ -15,16 +15,8 @@ function showOnly(sec,els){if(!sec)return;[...sec.children].forEach(x=>x.hidden=
 function select(mod,key,btn){nativeOpen(mod);const sec=$('#'+mod);if(!sec)return;if(mod==='base'&&key==='clientes'){window.scnOpenClientBaseV710?.();$$('.side-submenu-v772 button').forEach(x=>x.classList.toggle('on',x===btn));if(mobile())document.body.classList.add('sidebar-collapsed');return}if(mod==='base'&&key==='maestro')window.scnOpenFreezerBaseV710?.();
  if(mod==='deposito'){const articles=[...sec.querySelectorAll(':scope>article')], main=articles.find(x=>x.id!=='newWrap'&&x.id!=='warehouse677'), nw=$('#newWrap'), wh=$('#warehouse677'); if(key==='entrada')showOnly(sec,[main]); if(key==='alta')showOnly(sec,[nw]); if(key==='ubicaciones')showOnly(sec,[wh]); const sh=$('#showNew'); if(sh)sh.hidden=true;}
  if(mod==='transporte'){const article=sec.querySelector(':scope>article'), trips=$('#trips');showOnly(sec,key==='asignar'?[article]:[trips]);}
- if(mod==='tecnico'){
-  const article=sec.querySelector(':scope>article:not(#v717Repair)'),ck=$('#v717Repair');
-  const form=$('#techForm'),divider=article?.querySelector('.divider'),tools=article?.querySelector('.tools'),list=$('#claimList'),head=article?.querySelector('.section-head');
-  const showRepair=key==='checklist'||key==='historial';
-  [...sec.children].forEach(x=>x.hidden=true);
-  if(article){article.hidden=showRepair;[...article.children].forEach(x=>x.hidden=true);}
-  if(ck){ck.hidden=!showRepair;const f=$('#v717RepairForm'),hist=$('#v717Repairs');if(f)f.hidden=key==='historial';if(hist)hist.hidden=key!=='historial';const h=ck.querySelector('h3');if(h)h.hidden=key!=='historial';}
-  if(!showRepair&&article){if(key==='gestion'){if(head)head.hidden=false;if(form)form.hidden=false;}else{if(head)head.hidden=false;if(tools)tools.hidden=false;if(list)list.hidden=false;}}
-  if(divider)divider.hidden=true;
- }
+ if(mod==='tecnico'){const article=sec.querySelector(':scope>article'); if(article){[...article.children].forEach(x=>x.hidden=false); const form=$('#techForm'), divider=article.querySelector('.divider'), tools=article.querySelector('.tools'), list=$('#claimList'), head=article.querySelector('.section-head'); if(key==='gestion'){if(form)form.hidden=false;if(divider)divider.hidden=true;if(tools)tools.hidden=true;if(list)list.hidden=true;if(head)head.hidden=true}else{if(form)form.hidden=true;if(divider)divider.hidden=true;if(tools)tools.hidden=false;if(list)list.hidden=false;if(head)head.hidden=false}}}
+ if(mod==='tecnico'){const ck=$('#v717Repair');if(ck){if(key==='checklist'){[...sec.children].forEach(x=>x.hidden=x!==ck);ck.hidden=false;}else ck.hidden=true;}}
  if(mod==='base'){if(key==='maestro'){const q=$('#qrManagerV7');if(q)q.hidden=true;[...sec.children].forEach(x=>{if(x!==q)x.hidden=false})}else{const q=$('#qrManagerV7');if(q){[...sec.children].forEach(x=>x.hidden=x!==q);q.hidden=false}else document.querySelector('#qrV7Button')?.click()}}
  if(mod==='usuarios'){const article=sec.querySelector(':scope>article'), form=$('#userForm'), list=$('#userList');if(article){[...article.children].forEach(x=>x.hidden=false);if(form)form.hidden=key!=='nuevo';if(list)list.hidden=key!=='lista'}}
  $$('.side-submenu-v772 button').forEach(x=>x.classList.toggle('on',x===btn));
