@@ -254,3 +254,6 @@
 /* V7.18.1: hide inactive technical views and bound claim lists */
 #tecnico [hidden],#v717Repair [hidden]{display:none!important}
 #tecnico #claimList:not([hidden]){max-height:65vh;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}#base [hidden],#v717Pdv[hidden]{display:none!important}
+
+/* V7.18.2: home-only operational alert carousel */
+.scn-alert-carousel{background:#fff;border:1px solid #c9dfe8;border-radius:14px;padding:14px 16px;margin:0 0 16px;box-shadow:0 2px 8px #10334b12;color:#143c59}.scn-alert-body{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.scn-alert-icon{font-size:28px;background:#e8f3f8;border-radius:12px;padding:10px}.scn-alert-text{flex:1;min-width:150px}.scn-alert-text p{margin:5px 0;color:#536d7c;font-size:13px}.scn-alert-link,.scn-alert-controls button{background:#0786b9;color:white;border:0;border-radius:9px;padding:9px 12px;cursor:pointer}.scn-alert-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #e4edf2;margin-top:12px;padding-top:10px}.scn-alert-page{font-size:12px}.scn-alert-carousel button:focus-visible{outline:3px solid #e5a500;outline-offset:2px}@media(max-width:420px){.scn-alert-link{width:100%}}
