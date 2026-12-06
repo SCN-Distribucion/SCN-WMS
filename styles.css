@@ -271,3 +271,5 @@
 #scn-alert-carousel .scn-alert-controls button{min-width:110px;min-height:38px}
 @media(min-width:650px){#scn-alert-carousel .scn-slide{grid-template-columns:54px minmax(0,1fr) auto;grid-template-rows:1fr;min-height:92px}#scn-alert-carousel .scn-alert-link{grid-column:3}}
 @media(prefers-reduced-motion:reduce){#scn-alert-carousel .scn-slide-track{transition:none!important}}
+
+.seller-card{max-width:900px;margin:auto}.seller-card label{display:block;margin:12px 0}.seller-card select,.seller-card textarea,.seller-card input{width:100%;max-width:100%;box-sizing:border-box}.seller-card input[type=checkbox]{width:auto}.seller-box,.seller-history{padding:14px;border:1px solid #c9dfe8;border-radius:12px;margin:12px 0}.seller-card button{margin:6px 0}
