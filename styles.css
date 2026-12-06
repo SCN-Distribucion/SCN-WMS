@@ -253,4 +253,4 @@
 
 /* V7.18.1: hide inactive technical views and bound claim lists */
 #tecnico [hidden],#v717Repair [hidden]{display:none!important}
-#tecnico #claimList:not([hidden]){max-height:65vh;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+#tecnico #claimList:not([hidden]){max-height:65vh;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}#base [hidden],#v717Pdv[hidden]{display:none!important}

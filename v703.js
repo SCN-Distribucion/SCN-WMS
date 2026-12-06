@@ -26,7 +26,16 @@ function openSub(mod,key,btn){activateParent(mod);const s=$('#'+mod);removeOldMe
     if(head)head.hidden=false;if(tools)tools.hidden=false;if(list)list.hidden=false;
   }}
  }
- if(mod==='base'){if(key==='qr'){const q=$('#qrAdminV7');if(q){q.hidden=false;backBtn(q,mod)}}else{[...s.children].filter(x=>x.id!=='qrAdminV7').forEach(x=>x.hidden=false);const a=[...s.children].find(x=>x.id!=='qrAdminV7');backBtn(a,mod)}}
+ if(mod==='base'){
+  const main=[...s.children].filter(x=>!['clientBaseV710','qrAdminV7','v717Pdv'].includes(x.id));
+  const clients=$('#clientBaseV710'),qr=$('#qrAdminV7'),pdv=$('#v717Pdv');
+  main.forEach(x=>x.hidden=key!=='maestro');
+  if(clients)clients.hidden=key!=='clientes';
+  if(qr)qr.hidden=key!=='qr';
+  if(pdv)pdv.hidden=true;
+  const target=key==='maestro'?main.find(x=>x.classList.contains('tools'))||main[0]:key==='clientes'?clients:qr;
+  if(target)backBtn(target,mod);
+ }
  if(mod==='usuarios'){const a=s.querySelector(':scope > article');if(a){a.hidden=false;backBtn(a,mod);const add=key==='nuevo';if($('#userForm'))$('#userForm').hidden=!add;if($('#userList'))$('#userList').hidden=add;const h=a.querySelector('h2');if(h)h.textContent=add?'AGREGAR USUARIO NUEVO':'USUARIOS'}}
  btn.classList.add('on');$('#subnav-'+mod).hidden=false;document.querySelector(`#sidebar [data-v="${mod}"]`)?.classList.add('menu-expanded-v703');if(matchMedia('(max-width:780px)').matches)document.body.classList.add('sidebar-collapsed')}
 function resetModuleClicks(){const nav=$('#sidebar nav');if(!nav||nav.dataset.reset704)return;nav.dataset.reset704='1';['inicio','historial','trazabilidad'].forEach(mod=>{const b=nav.querySelector(`[data-v="${mod}"]`);b?.addEventListener('click',()=>{$$('.side-submenu-v703').forEach(x=>x.hidden=true);$$('#sidebar nav [data-v]').forEach(x=>x.classList.remove('menu-expanded-v703'))})})}
