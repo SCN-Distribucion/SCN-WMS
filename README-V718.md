@@ -16,3 +16,5 @@ El navegador puede exigir ícono 512x512 para instalación según plataforma. Se
 V7.18.1: restored V7.18 navigation controller v703; separate checklist/history; claim list scroll capped. No database changes.
 
 V7.18.2: carrusel informativo en Inicio, sin consultas nuevas a Supabase. Visitas VENDEDOR y firma PDF aun NO implementadas. No ejecutar SQL.
+
+V7.18.3: carrusel fijo, deslizante, filtrado por rol y visible solo en Inicio. No agrega roles ni SQL.
