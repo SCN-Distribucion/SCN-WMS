@@ -22,7 +22,7 @@ function select(mod,key,btn){nativeOpen(mod);const sec=$('#'+mod);if(!sec)return
   [...sec.children].forEach(x=>x.hidden=true);
   if(article){article.hidden=showRepair;[...article.children].forEach(x=>x.hidden=true);}
   if(ck){ck.hidden=!showRepair;const f=$('#v717RepairForm'),hist=$('#v717Repairs');if(f)f.hidden=key==='historial';if(hist)hist.hidden=key!=='historial';const h=ck.querySelector('h3');if(h)h.hidden=key!=='historial';}
-  if(!showRepair&&article){if(key==='gestion'){if(form)form.hidden=false;}else{if(head)head.hidden=false;if(tools)tools.hidden=false;if(list)list.hidden=false;}}
+  if(!showRepair&&article){if(key==='gestion'){if(head)head.hidden=false;if(form)form.hidden=false;}else{if(head)head.hidden=false;if(tools)tools.hidden=false;if(list)list.hidden=false;}}
   if(divider)divider.hidden=true;
  }
  if(mod==='base'){if(key==='maestro'){const q=$('#qrManagerV7');if(q)q.hidden=true;[...sec.children].forEach(x=>{if(x!==q)x.hidden=false})}else{const q=$('#qrManagerV7');if(q){[...sec.children].forEach(x=>x.hidden=x!==q);q.hidden=false}else document.querySelector('#qrV7Button')?.click()}}
