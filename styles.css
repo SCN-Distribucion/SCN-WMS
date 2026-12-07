@@ -279,3 +279,6 @@
 .seller-card #sellerMatches{font-size:13px;color:#466274;margin:6px 0 12px}
 .seller-card .seller-pdv-detail{background:#f1f7fb;border:1px solid #c9dfe8;border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
 .seller-card .seller-pdv-detail p{margin:7px 0 0}
+
+/* V7.18.8: Inbox PDV */
+.incident-inbox{max-width:900px;margin:0 auto}.incident-toolbar{display:flex;gap:8px}.incident-item{background:#fff;border:1px solid #c8dce7;border-radius:12px;padding:15px;margin:12px 0}.incident-item button{min-height:42px;margin:6px 8px 0 0}.incident-list{max-height:70vh;overflow-y:auto}#incidentBadge{margin-left:8px;border-radius:12px;padding:2px 7px;background:#c92727;color:#fff}#incidentBadge[hidden]{display:none!important}
