@@ -282,3 +282,6 @@
 
 /* V7.18.8: Inbox PDV */
 .incident-inbox{max-width:900px;margin:0 auto}.incident-toolbar{display:flex;gap:8px}.incident-item{background:#fff;border:1px solid #c8dce7;border-radius:12px;padding:15px;margin:12px 0}.incident-item button{min-height:42px;margin:6px 8px 0 0}.incident-list{max-height:70vh;overflow-y:auto}#incidentBadge{margin-left:8px;border-radius:12px;padding:2px 7px;background:#c92727;color:#fff}#incidentBadge[hidden]{display:none!important}
+
+/* V7.18.9 - detalle expandible de incidencias */
+.incident-item details{background:#f4f9fc;border:1px solid #d1e4ee;border-radius:10px;padding:10px;margin:10px 0;overflow-wrap:anywhere}.incident-item summary{cursor:pointer;font-weight:700;padding:6px 2px}.incident-item details p{margin:7px 0}.incident-item .incident-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.incident-item .incident-actions label{display:flex;flex-direction:column;gap:5px;min-width:150px}.incident-item .incident-actions select,.incident-item .incident-actions input{min-height:42px;border:1px solid #bad0dd;border-radius:8px;padding:7px}.incident-item .incident-actions button{min-height:42px}.incident-list{max-height:70vh;overflow-y:auto}
