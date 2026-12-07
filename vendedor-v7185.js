@@ -7,12 +7,34 @@ const stamp=v=>v?new Date(v).toLocaleString('es-AR'):'-';
 async function load(){if(!db()||!rt()?.user)return;try{
  const uid=rt().user.id;const profile=await db().from('profiles').select('seller_code').eq('id',uid).single();if(profile.error)throw profile.error;code=String(profile.data?.seller_code||'').trim();
  if(role()==='VENDEDOR'&&!code){panel.innerHTML='<article class="wide-card"><h2>Mi cartera</h2><p>Tu usuario no tiene código de vendedor asignado. Pedile al ADMIN que lo configure.</p></article>';return;}
- let q=db().from('client_master').select('pdv,business_name,address,seller,active').eq('active',true).order('business_name');if(role()==='VENDEDOR')q=q.eq('seller_code',code);const res=await q;if(res.error)throw res.error;clients=res.data||[];
+ let q=db().from('client_master').select('pdv,business_name,address,city,seller,active').eq('active',true).order('business_name');if(role()==='VENDEDOR')q=q.eq('seller_code',code);const res=await q;if(res.error)throw res.error;clients=res.data||[];
  const vr=await db().from('seller_visits').select('*').order('started_at',{ascending:false}).limit(150);if(vr.error)throw vr.error;visits=vr.data||[];render();
  }catch(e){status('No se pudo cargar el módulo: '+e.message+' . Revisá si se aplicó SUPABASE-V7184-VENDEDOR.sql.');}}
-function render(){const options=clients.map(c=>`<option value="${esc(c.pdv)}">${esc(c.pdv)} · ${esc(c.business_name)}</option>`).join('');panel.innerHTML=`<article class="wide-card seller-card"><h2>${isManager()?'Supervisión de visitas':'Mi cartera y visitas'}</h2><p>Consultá PDV y registrá visitas comerciales. La chapa es opcional y se utiliza únicamente para informar una incidencia.</p><p id="sellerStatus" role="status"></p><label>PDV de la cartera<select id="sellerPdv"><option value="">Seleccionar PDV</option>${options}</select></label><div id="sellerDetail"></div><div id="sellerVisit"></div><h3>Historial de visitas</h3><div id="sellerHistory"></div></article>`;
- const sel=document.getElementById('sellerPdv');sel.value=selected;sel.addEventListener('change',()=>{selected=sel.value;drawDetail();});drawDetail();drawHistory();}
-function drawDetail(){const c=clients.find(x=>String(x.pdv)===selected),out=document.getElementById('sellerDetail');if(!out)return;out.innerHTML=c?`<p><b>${esc(c.business_name)}</b><br>${esc(c.address)}<br>Vendedor: ${esc(c.seller)}</p>`:'';drawVisit();}
+function render(){
+ panel.innerHTML=`<article class="wide-card seller-card"><h2>${isManager()?'Supervisión de visitas':'Mi cartera y visitas'}</h2><p>Buscá por código PDV, razón social, domicilio o localidad. La chapa solo se solicita si detectás una falla.</p><p id="sellerStatus" role="status"></p><label for="sellerSearch">Buscar PDV<input id="sellerSearch" type="search" placeholder="Código, cliente, calle o localidad" autocomplete="off"></label><p id="sellerMatches" role="status" aria-live="polite"></p><label for="sellerPdv">Seleccionar PDV<select id="sellerPdv" size="1"><option value="">Seleccionar PDV</option></select></label><div id="sellerDetail"></div><div id="sellerVisit"></div><h3>Historial de visitas</h3><div id="sellerHistory"></div></article>`;
+ const search=document.getElementById('sellerSearch'),sel=document.getElementById('sellerPdv');
+ search.addEventListener('input',()=>populate(search.value));
+ sel.addEventListener('change',()=>{selected=sel.value;drawDetail();});
+ populate('');drawDetail();drawHistory();
+}
+function normalize(value){return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();}
+function populate(term){
+ const select=document.getElementById('sellerPdv'),counter=document.getElementById('sellerMatches');if(!select)return;
+ const q=normalize(term);const filtered=q?clients.filter(c=>normalize([c.pdv,c.business_name,c.address,c.city].join(' ')).includes(q)):clients;
+ const frag=document.createDocumentFragment();const empty=document.createElement('option');empty.value='';empty.textContent='Seleccionar PDV';frag.append(empty);
+ for(const c of filtered){const option=document.createElement('option');option.value=String(c.pdv);option.textContent=`${c.pdv} · ${c.business_name} · ${c.address||'Sin domicilio'}${c.city?' · '+c.city:''}`;frag.append(option);}
+ select.replaceChildren(frag);
+ select.value=filtered.some(c=>String(c.pdv)===selected)?selected:'';
+ if(select.value!==selected){selected='';drawDetail();}
+ if(counter)counter.textContent=`${filtered.length} PDV encontrados de ${clients.length}`;
+}
+function drawDetail(){const c=clients.find(x=>String(x.pdv)===selected),out=document.getElementById('sellerDetail');if(!out)return;
+ out.replaceChildren();
+ if(c){const card=document.createElement('div');card.className='seller-pdv-detail';const title=document.createElement('strong');title.textContent=`PDV ${c.pdv} · ${c.business_name}`;
+ const address=document.createElement('p');address.textContent=`Dirección: ${c.address||'No informada'}${c.city?', '+c.city:''}`;
+ const seller=document.createElement('p');seller.textContent=`Vendedor: ${c.seller||'No informado'}`;card.append(title,address,seller);out.append(card);}
+ drawVisit();
+}
 function drawVisit(){const out=document.getElementById('sellerVisit');if(!out)return;current=visits.find(v=>v.pdv===selected&&v.status==='ABIERTA'&&v.seller_id===rt()?.user?.id);if(isManager()){out.innerHTML='<p>Las visitas se consultan desde el historial. La autorización técnica se gestiona por cada incidencia.</p>';return;}
  if(!selected){out.innerHTML='<p>Elegí un PDV para comenzar.</p>';return;}
  out.innerHTML=current?`<div class="seller-box"><p>Visita iniciada: ${stamp(current.started_at)}</p><label>Observaciones<textarea id="sellerNotes" maxlength="2000" placeholder="Observaciones de la visita"></textarea></label><label>¿Detectaste una falla?<input type="checkbox" id="sellerIssue"></label><div id="sellerIssueFields" hidden><label>Chapa del freezer (opcional)<input id="sellerPlate" maxlength="80" placeholder="Número de chapa"></label><label>Descripción de la falla<textarea id="sellerProblem" maxlength="2000"></textarea></label></div><label>Foto (opcional, JPG/PNG, máximo 4 MB)<input id="sellerPhoto" type="file" accept="image/jpeg,image/png" capture="environment"></label><button type="button" id="sellerEnd">Finalizar visita</button></div>`:`<button type="button" id="sellerStart">Iniciar visita con GPS</button>`;

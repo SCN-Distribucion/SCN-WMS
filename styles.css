@@ -273,3 +273,9 @@
 @media(prefers-reduced-motion:reduce){#scn-alert-carousel .scn-slide-track{transition:none!important}}
 
 .seller-card{max-width:900px;margin:auto}.seller-card label{display:block;margin:12px 0}.seller-card select,.seller-card textarea,.seller-card input{width:100%;max-width:100%;box-sizing:border-box}.seller-card input[type=checkbox]{width:auto}.seller-box,.seller-history{padding:14px;border:1px solid #c9dfe8;border-radius:12px;margin:12px 0}.seller-card button{margin:6px 0}
+
+/* V7.18.7 - búsqueda de PDV y dirección */
+.seller-card #sellerSearch,.seller-card #sellerPdv{width:100%;min-height:46px;box-sizing:border-box;border:1px solid #b7cbd9;border-radius:10px;padding:10px;background:#fff;color:#17364c}
+.seller-card #sellerMatches{font-size:13px;color:#466274;margin:6px 0 12px}
+.seller-card .seller-pdv-detail{background:#f1f7fb;border:1px solid #c9dfe8;border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.seller-card .seller-pdv-detail p{margin:7px 0 0}
