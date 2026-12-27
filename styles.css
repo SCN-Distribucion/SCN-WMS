@@ -288,3 +288,10 @@
 
 /* V7.18.10: isolated PDV requests */
 #gestion_pdv #v717Pdv{display:block;max-width:980px;margin:16px auto}#gestion_pdv #v717Pdv[hidden]{display:none!important}#gestion_pdv input[type=search],#gestion_pdv select{width:100%;max-width:100%;box-sizing:border-box;min-height:44px}
+
+/* V7.90: non-blocking candy rain on the first Inicio visit */
+#inicio .home-splash-effect-v790{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+#inicio .home-splash-candy-v790{position:absolute;top:-64px;display:block;opacity:.34;filter:drop-shadow(0 5px 9px rgba(30,27,75,.22));animation:homeSplashFallV790 linear forwards}
+#inicio .home-splash-candy-v790 svg{display:block;width:100%;height:100%}
+@keyframes homeSplashFallV790{0%{transform:translate3d(0,0,0) rotate(0) scale(.95);opacity:0}10%,88%{opacity:var(--home-splash-opacity-v790,.34)}100%{transform:translate3d(0,110vh,0) rotate(var(--home-splash-rotation-v790)) scale(1.05);opacity:0}}
+@media(prefers-reduced-motion:reduce){#inicio .home-splash-effect-v790{display:none!important}}
