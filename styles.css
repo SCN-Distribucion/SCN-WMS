@@ -288,3 +288,87 @@
 
 /* V7.18.10: isolated PDV requests */
 #gestion_pdv #v717Pdv{display:block;max-width:980px;margin:16px auto}#gestion_pdv #v717Pdv[hidden]{display:none!important}#gestion_pdv input[type=search],#gestion_pdv select{width:100%;max-width:100%;box-sizing:border-box;min-height:44px}
+
+/* V7.90: non-blocking candy rain on the first Inicio visit */
+#inicio .home-splash-effect-v790{position:absolute;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+#inicio .home-splash-candy-v790{position:absolute;top:-64px;display:block;opacity:.34;filter:drop-shadow(0 5px 9px rgba(30,27,75,.22));animation:homeSplashFallV790 linear forwards}
+#inicio .home-splash-candy-v790 svg{display:block;width:100%;height:100%}
+@keyframes homeSplashFallV790{0%{transform:translate3d(0,0,0) rotate(0) scale(.95);opacity:0}10%,88%{opacity:var(--home-splash-opacity-v790,.34)}100%{transform:translate3d(0,110vh,0) rotate(var(--home-splash-rotation-v790)) scale(1.05);opacity:0}}
+@media(prefers-reduced-motion:reduce){#inicio .home-splash-effect-v790{display:none!important}}
+
+
+/* SCN-WMS V8 | primera capa visual, sin cambios de negocio */
+:root{--navy:#383e92;--blue:#4548b5;--red:#ff6900;--bg:#f5f6fa;--line:#e4e6f0;--scn-primary:#3d4199;--scn-orange:#ff6900}
+body{background:var(--bg);color:#24263b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#app header{background:#fff;border-bottom:1px solid #e8e9f0;border-radius:0 0 22px 22px;box-shadow:0 5px 22px #202b6a0d}
+#app header .brand-logo{object-fit:contain;max-width:96px}
+#app .workspace aside{background:#fff;border-right:1px solid #e9eaf2}
+#app .workspace aside nav button{border-radius:13px;transition:background .15s,color .15s}
+#app .workspace aside nav button:hover{background:#eef0ff}
+#app .workspace main article,#app .workspace main .welcome,#app .workspace main .kpis>*{border-radius:22px;box-shadow:0 7px 24px #242d6510}
+#app button:not(.icon-btn):not(.v8-tab){border-radius:12px}
+#login form{border-radius:26px;box-shadow:0 15px 55px #222d6520}
+#login img{max-width:210px;object-fit:contain}
+#v8-bottom-nav{display:none}
+@media(max-width:760px){
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ #app header{position:sticky;top:0;z-index:45;min-height:65px;padding:8px 12px;gap:9px}
+ #app header .brand-logo{width:65px!important;max-height:45px}
+ #app header b{font-size:12px;line-height:1.25}
+ #app .workspace main{padding-bottom:20px}
+ #app .workspace main article{border-radius:20px}
+ #v8-bottom-nav{position:fixed;display:flex;align-items:center;justify-content:space-around;gap:2px;bottom:0;left:0;right:0;z-index:95;background:#fff;border-top:1px solid #e7e8f2;box-shadow:0 -5px 20px #222b571c;padding:8px 7px calc(8px + env(safe-area-inset-bottom));}
+ #v8-bottom-nav[hidden]{display:none!important}
+ #v8-bottom-nav .v8-tab{background:transparent;border:0;color:#616577;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;flex:1;font:600 10px system-ui;cursor:pointer;padding:7px 2px;border-radius:13px}
+ #v8-bottom-nav .v8-tab .v8-icon{font-size:22px;line-height:1.1}
+ #v8-bottom-nav .v8-tab[aria-current="page"]{color:#3d4199;background:#eef0ff}
+ #v8-bottom-nav .v8-tab:focus-visible{outline:3px solid #ff6900;outline-offset:2px}
+}
+
+/* V8 escritorio: identidad SCN, dashboard y navegación premium */
+@media(min-width:761px){
+ :root{--sidebar:264px}
+ body{background:#f4f5fa!important;color:#24263b}
+ #app{min-height:100vh}
+ #app>header{max-width:none!important;margin:0!important;padding:16px 32px!important;min-height:84px;position:sticky;top:0;z-index:70;background:#fff!important;border-bottom:1px solid #e8eaf2!important;box-shadow:0 3px 18px #232b5b0b!important;border-radius:0!important}
+ #app>header .brand-logo{width:104px!important;height:52px!important;max-width:none!important;object-fit:contain}
+ #app>header>b{font-size:17px!important;font-weight:750;letter-spacing:-.35px;color:#30347f}
+ #app>header .session{gap:14px!important;padding-left:18px;border-left:1px solid #e6e8f2}
+ #app>header #who{font-weight:700;color:#454a65}
+ #app>header #logout{background:#f0f1ff!important;color:#3c4199!important;border:0!important;padding:10px 17px!important;border-radius:13px!important}
+ #app .workspace{grid-template-columns:264px minmax(0,1fr)!important;max-width:none!important;min-height:calc(100vh - 84px);gap:0}
+ #app.sidebar-collapsed .workspace,.sidebar-collapsed #app .workspace{grid-template-columns:0 minmax(0,1fr)!important}
+ #app #sidebar{background:#fff!important;border-right:1px solid #e8eaf2!important;box-shadow:6px 0 26px #202b5c06!important;min-height:calc(100vh - 84px);padding:18px 12px!important}
+ #app #sidebar .side-brand{margin:2px 8px 22px;padding:13px 12px;border-radius:18px;background:#f2f3ff;color:#353c98;font-weight:800}
+ #app #sidebar .side-brand img{max-width:80px;object-fit:contain}
+ #app #sidebar nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;padding:0!important;overflow:visible!important}
+ #app #sidebar nav button{display:flex;align-items:center;text-align:left;min-height:46px;padding:11px 16px!important;background:transparent;border:0!important;color:#4e526b;font-weight:650;font-size:14px;border-radius:14px!important;white-space:normal}
+ #app #sidebar nav button:hover{background:#f1f2ff!important;color:#363eaa!important;transform:none!important}
+ #app #sidebar nav button.active,#app #sidebar nav button[aria-current="page"]{background:#e9ebff!important;color:#373eac!important;box-shadow:inset 3px 0 #ff6b00}
+ #app main{max-width:none!important;width:100%;min-width:0;padding:30px clamp(22px,3vw,55px) 70px!important;background:transparent!important}
+ #app main .view{max-width:1480px;margin:0 auto}
+ #app main article,#app main .wide-card,#app main .welcome{border:1px solid #e9ebf3!important;background:#fff!important;border-radius:22px!important;box-shadow:0 8px 28px #242d6510!important}
+ #app main .kpis{gap:18px!important}
+ #app main .kpis>*{background:#fff!important;border:1px solid #e8eaf3!important;border-radius:22px!important;box-shadow:0 8px 24px #202b5b0e!important}
+ #app main button:not(.v8-desktop-shortcut){border-radius:12px}
+ #app main input,#app main select,#app main textarea{border-radius:11px}
+ #app main table{background:#fff;border-radius:14px;overflow:hidden}
+ #app main th{background:#f0f1fa;color:#333b8f}
+ #inicio .v8-desktop-hero{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 34px;margin-bottom:23px;border-radius:26px;background:linear-gradient(115deg,#34398e 0%,#4c52b4 74%,#6167c8 100%);color:#fff;box-shadow:0 14px 32px #34398e2b;position:relative;overflow:hidden}
+ #inicio .v8-desktop-hero:after{content:'';position:absolute;right:-70px;top:-125px;width:340px;height:340px;border:2px solid #ffffff26;border-radius:50%;pointer-events:none}
+ #inicio .v8-desktop-hero .v8-eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;font-weight:800;color:#ffcb9b}
+ #inicio .v8-desktop-hero h2{font-size:clamp(24px,2.5vw,36px);line-height:1.13;margin:9px 0;font-weight:800;color:#fff}
+ #inicio .v8-desktop-hero p{font-size:14px;color:#e6e8ff;margin:0;max-width:580px}
+ #inicio .v8-desktop-hero img{width:145px;max-height:95px;object-fit:contain;filter:drop-shadow(0 5px 10px #15185150);background:#fff;border-radius:18px;padding:14px}
+ #inicio .v8-desktop-label{font-size:17px;font-weight:800;color:#262c5b;margin:28px 0 14px}
+ #inicio .v8-desktop-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:25px}
+ #inicio .v8-desktop-shortcut{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;min-height:125px;padding:20px!important;border-radius:20px;border:1px solid #e6e8f2;background:#fff;box-shadow:0 7px 20px #202b5b0d;color:#252b5b;text-align:left;cursor:pointer;transition:transform .16s,box-shadow .16s}
+ #inicio .v8-desktop-shortcut:hover{transform:translateY(-3px);box-shadow:0 12px 28px #303b861f}
+ #inicio .v8-desktop-shortcut:focus-visible{outline:3px solid #ff6b00;outline-offset:3px}
+ #inicio .v8-desktop-shortcut .v8-shortcut-icon{display:grid;place-items:center;width:42px;height:42px;background:#eef0ff;border-radius:13px;color:#3c43aa;font-size:23px}
+ #inicio .v8-desktop-shortcut strong{font-size:15px}
+ #inicio .v8-desktop-shortcut small{font-size:12px;color:#6c7185}
+ #inicio .welcome{margin-top:24px}
+}
+@media(min-width:761px) and (max-width:1100px){#inicio .v8-desktop-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}#inicio .v8-desktop-hero img{width:110px}}
+@media(max-width:760px){#inicio .v8-desktop-hero,#inicio .v8-desktop-label,#inicio .v8-desktop-shortcuts{display:none!important}}
